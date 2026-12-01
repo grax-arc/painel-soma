@@ -1,6 +1,6 @@
 {
- "lido_em": "2026-12-01T12:20:00",
- "nota": "[disponible, esperada, reservada, alistada] por SKU (p=Piña, n=Naranja, s=Shaker, r=Frutos Rojos) — Reporte inventario da Melonn, lido direto no admin em 01/12",
+ "lido_em": "2026-12-01T12:20",
+ "nota": "[disponible, esperada, reservada, alistada] por SKU (p=Piña, n=Naranja, s=Shaker, r=Frutos Rojos) — Reporte inventario da Melonn, lido no admin",
  "bodegas": {
   "Bogotá": {
    "p": [
