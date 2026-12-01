@@ -1,78 +1,78 @@
 {
- "lido_em": "2026-11-30T10:10",
- "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01–30/11), por bodega: 215 pedidos (Medellín 70, Bogotá 54, Cali 44, Barranquilla 47), criados 28/11. Só SOMAROJO esgotado (299 un.); Shaker, Piña e Naranja desses pedidos já estão reservados (reserva parcial)",
+ "lido_em": "2026-12-01T12:25",
+ "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–01/12), por bodega: 1.036 pedidos (Bogotá 562, Medellín 221, Cali 129, Barranquilla 124). Só SOMAROJO esgotado (1.743 un.); Shaker, Piña e Naranja desses pedidos têm estoque na bodega",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "skus": {
   "p": {
    "Bogotá": [
     0,
-    11038
+    14183
    ],
    "Medellín": [
     0,
-    6712
+    6503
    ],
    "Cali": [
     0,
-    824
+    2887
    ],
    "Barranquilla": [
     0,
-    465
+    557
    ]
   },
   "n": {
    "Bogotá": [
     0,
-    7306
+    6638
    ],
    "Medellín": [
     0,
-    4979
+    4851
    ],
    "Cali": [
     0,
-    518
+    398
    ],
    "Barranquilla": [
     0,
-    334
+    272
    ]
   },
   "s": {
    "Bogotá": [
     0,
-    6069
+    5091
    ],
    "Medellín": [
     0,
-    5447
+    5287
    ],
    "Cali": [
     0,
-    1541
+    3744
    ],
    "Barranquilla": [
     0,
-    2226
+    2127
    ]
   },
   "r": {
    "Bogotá": [
-    83,
-    733
+    929,
+    0
    ],
    "Medellín": [
-    93,
+    464,
     0
    ],
    "Cali": [
-    57,
-    1
+    172,
+    0
    ],
    "Barranquilla": [
-    66,
-    22
+    178,
+    0
    ]
   }
  }
