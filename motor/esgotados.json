@@ -1,5 +1,5 @@
 {
- "lido_em": "2026-12-07T15:20",
+ "lido_em": "2026-12-07T15:00",
  "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–07/12): 1595 pedidos (Bogotá 1160, Medellín 21, Cali 274, Barranquilla 140); unidades esgotadas: Frutos Rojos 2266",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "pedidos": {
