@@ -1,19 +1,55 @@
 {
- "lido_em": "2026-12-07T09:37",
- "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–07/12): 2132 pedidos (Bogotá 1168, Medellín 258, Cali 384, Barranquilla 322); unidades esgotadas: Frutos Rojos 3026",
+ "lido_em": "2026-12-07T15:20",
+ "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–07/12): 1595 pedidos (Bogotá 1160, Medellín 21, Cali 274, Barranquilla 140); unidades esgotadas: Frutos Rojos 2266",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "pedidos": {
-  "Bogotá": 1168,
-  "Medellín": 258,
-  "Cali": 384,
-  "Barranquilla": 322
+  "Bogotá": 1160,
+  "Medellín": 21,
+  "Cali": 274,
+  "Barranquilla": 140
  },
  "periodo": "01/11–07/12",
  "skus": {
   "p": {
    "Bogotá": [
     0,
-    16908
+    16857
+   ],
+   "Medellín": [
+    0,
+    5777
+   ],
+   "Cali": [
+    0,
+    3965
+   ],
+   "Barranquilla": [
+    0,
+    273
+   ]
+  },
+  "n": {
+   "Bogotá": [
+    0,
+    10694
+   ],
+   "Medellín": [
+    0,
+    3940
+   ],
+   "Cali": [
+    0,
+    2491
+   ],
+   "Barranquilla": [
+    0,
+    1845
+   ]
+  },
+  "s": {
+   "Bogotá": [
+    0,
+    17303
    ],
    "Medellín": [
     0,
@@ -21,65 +57,29 @@
    ],
    "Cali": [
     0,
-    3900
+    3448
    ],
    "Barranquilla": [
     0,
-    333
-   ]
-  },
-  "n": {
-   "Bogotá": [
-    0,
-    9311
-   ],
-   "Medellín": [
-    0,
-    4036
-   ],
-   "Cali": [
-    0,
-    2454
-   ],
-   "Barranquilla": [
-    0,
-    1905
-   ]
-  },
-  "s": {
-   "Bogotá": [
-    0,
-    17319
-   ],
-   "Medellín": [
-    0,
-    6100
-   ],
-   "Cali": [
-    0,
-    3368
-   ],
-   "Barranquilla": [
-    0,
-    1773
+    1694
    ]
   },
   "r": {
    "Bogotá": [
-    1671,
+    1659,
     0
    ],
    "Medellín": [
-    353,
-    632
+    35,
+    0
    ],
    "Cali": [
-    520,
-    9
+    369,
+    0
    ],
    "Barranquilla": [
-    482,
-    0
+    203,
+    104
    ]
   }
  }
