@@ -1,5 +1,5 @@
 {
- "lido_em": "2026-12-07T09:40",
+ "lido_em": "2026-12-07T09:37",
  "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–07/12): 2132 pedidos (Bogotá 1168, Medellín 258, Cali 384, Barranquilla 322); unidades esgotadas: Frutos Rojos 3026",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "pedidos": {
@@ -13,11 +13,11 @@
   "p": {
    "Bogotá": [
     0,
-    16909
+    16908
    ],
    "Medellín": [
     0,
-    5930
+    5925
    ],
    "Cali": [
     0,
@@ -31,11 +31,11 @@
   "n": {
    "Bogotá": [
     0,
-    9211
+    9311
    ],
    "Medellín": [
     0,
-    4039
+    4036
    ],
    "Cali": [
     0,
@@ -53,11 +53,11 @@
    ],
    "Medellín": [
     0,
-    6105
+    6100
    ],
    "Cali": [
     0,
-    3369
+    3368
    ],
    "Barranquilla": [
     0,
@@ -71,7 +71,7 @@
    ],
    "Medellín": [
     353,
-    640
+    632
    ],
    "Cali": [
     520,
