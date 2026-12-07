@@ -1,84 +1,84 @@
 {
- "lido_em": "2026-12-05T11:55",
- "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–05/12): 2113 pedidos (Bogotá 1156, Medellín 255, Cali 382, Barranquilla 320); unidades esgotadas: Frutos Rojos 3226",
+ "lido_em": "2026-12-07T09:40",
+ "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–07/12): 2132 pedidos (Bogotá 1168, Medellín 258, Cali 384, Barranquilla 322); unidades esgotadas: Frutos Rojos 3026",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "pedidos": {
-  "Bogotá": 1156,
-  "Medellín": 255,
-  "Cali": 382,
-  "Barranquilla": 320
+  "Bogotá": 1168,
+  "Medellín": 258,
+  "Cali": 384,
+  "Barranquilla": 322
  },
- "periodo": "01/11–05/12",
+ "periodo": "01/11–07/12",
  "skus": {
   "p": {
    "Bogotá": [
     0,
-    17243
+    16909
    ],
    "Medellín": [
     0,
-    6570
+    5930
    ],
    "Cali": [
     0,
-    4021
+    3900
    ],
    "Barranquilla": [
     0,
-    424
+    333
    ]
   },
   "n": {
    "Bogotá": [
     0,
-    7211
+    9211
    ],
    "Medellín": [
     0,
-    4437
+    4039
    ],
    "Cali": [
     0,
-    1377
+    2454
    ],
    "Barranquilla": [
     0,
-    722
+    1905
    ]
   },
   "s": {
    "Bogotá": [
     0,
-    17540
+    17319
    ],
    "Medellín": [
     0,
-    6822
+    6105
    ],
    "Cali": [
     0,
-    3496
+    3369
    ],
    "Barranquilla": [
     0,
-    1869
+    1773
    ]
   },
   "r": {
    "Bogotá": [
-    1731,
+    1671,
     0
    ],
    "Medellín": [
-    498,
-    0
+    353,
+    640
    ],
    "Cali": [
-    518,
-    0
+    520,
+    9
    ],
    "Barranquilla": [
-    479,
+    482,
     0
    ]
   }
