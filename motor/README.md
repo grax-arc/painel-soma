@@ -7,7 +7,7 @@ Gera `index.html` (oficial) e `teste.html` (teste) na raiz do repositório a par
 Sempre as duas fontes, nesta ordem. Roda sozinha todo dia às 9h33 (horário de Brasília) pela tarefa agendada
 "Relatório diário SOMA: Melonn + Shopify (10h)" e também quando o Igor pedir.
 
-1. **Shopify**: `python3 motor/atualizar.py --consultas`, rodar as consultas no conector da Shopify e gravar `motor/entrada.json` (formato no topo de `atualizar.py`).
+1. **Shopify**: `python3 motor/atualizar.py --consultas`, rodar as consultas no conector da Shopify (sem run-analytics-query, use graphql_query com `shopifyqlQuery(query:)`) e gravar `motor/entrada.json` (formato no topo de `atualizar.py`).
 2. **Melonn** (admin.melonn.com, conta Logistica Grax, no navegador embutido do app Claude no computador do Igor; só leitura; nunca abrir nem copiar o token de API; não mexer em Integraciones; nunca digitar senha):
    - **Estoque e esperada**, uma bodega por vez: `https://admin.melonn.com/stock-report/seller?filter=%7B%22warehouses%22%3A%5B<ID>%5D%2C%22productType%22%3A1%2C%22inactive%22%3Afalse%7D`
      com ID Bogotá 6, Medellín 10, Cali 12, Barranquilla 9 (o relatório gera sozinho). Colunas: disponible, en tránsito (já saiu para o cliente: ignorar), alistada, reservada, no apta, esperada.
