@@ -1,5 +1,5 @@
 {
- "lido_em": "2026-12-07T15:00",
+ "lido_em": "2026-12-07T15:14",
  "nota": "[disponible, esperada, reservada, alistada] por SKU (p=Piña, n=Naranja, s=Shaker, r=Frutos Rojos) — Reporte inventario da Melonn, lido no admin",
  "bodegas": {
   "Bogotá": {
@@ -7,25 +7,25 @@
     16857,
     99,
     1153,
-    362
+    316
    ],
    "n": [
     10694,
     621,
     744,
-    240
+    214
    ],
    "s": [
     17303,
     0,
     1199,
-    354
+    321
    ],
    "r": [
     0,
     4750,
     232,
-    485
+    411
    ]
   },
   "Medellín": {
@@ -82,27 +82,27 @@
   },
   "Barranquilla": {
    "p": [
-    271,
+    270,
     2350,
-    238,
+    239,
     327
    ],
    "n": [
-    1844,
+    1843,
     750,
-    182,
+    183,
     319
    ],
    "s": [
-    1692,
+    1691,
     0,
-    318,
+    319,
     93
    ],
    "r": [
-    101,
+    98,
     600,
-    392,
+    395,
     161
    ]
   }
