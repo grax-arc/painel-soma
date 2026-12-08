@@ -1,85 +1,85 @@
 {
- "lido_em": "2026-12-07T15:14",
- "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–07/12): 1594 pedidos (Bogotá 1159, Medellín 21, Cali 274, Barranquilla 140); unidades esgotadas: Frutos Rojos 2265",
+ "lido_em": "2026-12-08T11:20",
+ "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–08/12): 1610 pedidos (Bogotá 1169, Medellín 24, Cali 275, Barranquilla 142); unidades esgotadas: Piña 425, Frutos Rojos 2783",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "pedidos": {
-  "Bogotá": 1159,
-  "Medellín": 21,
-  "Cali": 274,
-  "Barranquilla": 140
+  "Bogotá": 1169,
+  "Medellín": 24,
+  "Cali": 275,
+  "Barranquilla": 142
  },
- "periodo": "01/11–07/12",
+ "periodo": "01/11–08/12",
  "skus": {
   "p": {
    "Bogotá": [
     0,
-    16857
+    16799
    ],
    "Medellín": [
     0,
-    5777
+    5620
    ],
    "Cali": [
     0,
-    3965
+    3861
    ],
    "Barranquilla": [
-    0,
-    270
+    425,
+    0
    ]
   },
   "n": {
    "Bogotá": [
     0,
-    10694
+    10646
    ],
    "Medellín": [
     0,
-    3940
+    3710
    ],
    "Cali": [
     0,
-    2491
+    2412
    ],
    "Barranquilla": [
     0,
-    1843
+    1402
    ]
   },
   "s": {
    "Bogotá": [
     0,
-    17303
+    17269
    ],
    "Medellín": [
     0,
-    5925
+    5877
    ],
    "Cali": [
     0,
-    3448
+    3323
    ],
    "Barranquilla": [
     0,
-    1691
+    1661
    ]
   },
   "r": {
    "Bogotá": [
-    1658,
+    1672,
     0
    ],
    "Medellín": [
-    35,
+    337,
     0
    ],
    "Cali": [
-    369,
-    0
+    370,
+    414
    ],
    "Barranquilla": [
-    203,
-    99
+    404,
+    0
    ]
   }
  }
