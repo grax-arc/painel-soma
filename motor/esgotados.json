@@ -1,84 +1,84 @@
 {
- "lido_em": "2026-12-09T09:39",
- "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–09/12): 1624 pedidos (Bogotá 1179, Medellín 25, Cali 277, Barranquilla 143); unidades esgotadas: Piña 486, Frutos Rojos 2799",
+ "lido_em": "2026-12-10T10:34",
+ "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–10/12): 163 pedidos (Bogotá 60, Medellín 54, Cali 34, Barranquilla 15); unidades esgotadas: Piña 425, Frutos Rojos 419",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "pedidos": {
-  "Bogotá": 1179,
-  "Medellín": 25,
-  "Cali": 277,
-  "Barranquilla": 143
+  "Bogotá": 60,
+  "Medellín": 54,
+  "Cali": 34,
+  "Barranquilla": 15
  },
- "periodo": "01/11–09/12",
+ "periodo": "01/11–10/12",
  "skus": {
   "p": {
    "Bogotá": [
     0,
-    16703
+    16037
    ],
    "Medellín": [
     0,
-    5604
+    5655
    ],
    "Cali": [
     0,
-    3664
+    3760
    ],
    "Barranquilla": [
-    486,
-    0
+    425,
+    54
    ]
   },
   "n": {
    "Bogotá": [
     0,
-    10572
+    9982
    ],
    "Medellín": [
     0,
-    3700
+    3879
    ],
    "Cali": [
     0,
-    2254
+    2313
    ],
    "Barranquilla": [
     0,
-    1400
+    1436
    ]
   },
   "s": {
    "Bogotá": [
     0,
-    17213
+    16551
    ],
    "Medellín": [
     0,
-    5870
+    5857
    ],
    "Cali": [
     0,
-    3062
+    3207
    ],
    "Barranquilla": [
     0,
-    1661
+    1650
    ]
   },
   "r": {
    "Bogotá": [
-    1684,
+    75,
     0
    ],
    "Medellín": [
-    338,
+    80,
     0
    ],
    "Cali": [
-    372,
+    44,
     0
    ],
    "Barranquilla": [
-    405,
+    220,
     0
    ]
   }
