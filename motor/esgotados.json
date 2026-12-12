@@ -1,73 +1,73 @@
 {
- "lido_em": "2026-12-11T09:36",
- "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–11/12): 1 pedidos (Bogotá 0, Medellín 0, Cali 0, Barranquilla 1); unidades esgotadas: Frutos Rojos 200",
+ "lido_em": "2026-12-12T14:23",
+ "fonte": "Admin da Melonn, Reportes > Ventas, estado 'Con agotado' (01/11–12/12): 2 pedidos (Bogotá 1, Medellín 0, Cali 0, Barranquilla 1); unidades esgotadas: Frutos Rojos 200",
  "regra": "[esgotados, disponível Shopify da bodega na hora da leitura]. O painel desconta os esgotados do disponível da bodega. Se o disponível subir mais de 20 un. acima da base, a Melonn recebeu mercadoria e atendeu a fila: o desconto deixa de valer. Se o disponível cair abaixo da base, essa queda sai do desconto (a Melonn reservou esses pedidos com o estoque que já estava lá). Troque este arquivo a cada nova leitura de esgotados.",
  "pedidos": {
-  "Bogotá": 0,
+  "Bogotá": 1,
   "Medellín": 0,
   "Cali": 0,
   "Barranquilla": 1
  },
- "periodo": "01/11–11/12",
+ "periodo": "01/11–12/12",
  "skus": {
   "p": {
    "Bogotá": [
     0,
-    15247
+    14901
    ],
    "Medellín": [
     0,
-    5642
+    5592
    ],
    "Cali": [
     0,
-    3751
+    3713
    ],
    "Barranquilla": [
     0,
-    1045
+    1048
    ]
   },
   "n": {
    "Bogotá": [
     0,
-    9792
+    9514
    ],
    "Medellín": [
     0,
-    3863
+    3829
    ],
    "Cali": [
     0,
-    2313
+    2277
    ],
    "Barranquilla": [
     0,
-    1973
+    1979
    ]
   },
   "s": {
    "Bogotá": [
     0,
-    16147
+    15727
    ],
    "Medellín": [
     0,
-    5875
+    5850
    ],
    "Cali": [
     0,
-    3220
+    3181
    ],
    "Barranquilla": [
     0,
-    1635
+    1650
    ]
   },
   "r": {
    "Bogotá": [
     0,
-    670
+    0
    ],
    "Medellín": [
     0,
@@ -75,7 +75,7 @@
    ],
    "Cali": [
     0,
-    0
+    154
    ],
    "Barranquilla": [
     200,
