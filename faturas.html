@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faturas Melonn · SOMA CO</title><meta name="claude:search" content="Painel de faturas logísticas mensais da Melonn: comparativo entre ciclos, custo médio por pedido D2C e B2B, provisão do que passa para o mês seguinte e conferência. Abas navegáveis, tema claro e escuro, valores em pesos colombianos com conversão para reais. Também chamado de dashboard de fretes ou consolidação financeira."><style>
+:root{color-scheme:dark;--bg:#0c1016;--sf:#131922;--sf2:#18202b;--bd:#242f3d;--tx:#eef2f6;--mu:#98a4b3;--d2c:#338ced;--b2b:#9887ef;--up:#f2a600;--dn:#0aac23;--est:#f2a600;--ac:#338ced;--sh:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.25)}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f5f8;--sf:#ffffff;--sf2:#f7f9fb;--bd:#e2e7ee;--tx:#191919;--mu:#5d6a7a;--d2c:#257de0;--b2b:#6a4ce2;--up:#b87300;--dn:#008a17;--est:#b87300;--ac:#257de0;--sh:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.05)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.shell{max-width:1240px;margin:0 auto;padding:22px 20px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.eyebrow{color:var(--mu);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+h1{margin:4px 0 6px;font-size:26px;letter-spacing:-.01em}
+p.s{color:var(--mu);margin:0 0 12px;max-width:80ch}
+.tgl{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:12px;margin:2px 0 16px;align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}.legend i,.tag i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--ac))}
+.kpi .l{color:var(--mu);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.kpi .v{font-size:23px;font-weight:700;margin:3px 0 1px;font-variant-numeric:tabular-nums}.kpi .d{color:var(--mu);font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--bd)}
+.tabs button{background:transparent;color:var(--mu);border:1px solid transparent;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:13.5px;font-weight:600}
+.tabs button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--sf2);border:1px solid var(--bd);margin-right:7px;font-size:11px}
+.tabs button.on{background:var(--sf);color:var(--tx);border-color:var(--bd);box-shadow:var(--sh)}.tabs button.on b{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px 18px 16px;margin:14px 0;box-shadow:var(--sh)}
+.card>h2:first-child{font-size:17px;margin:0 0 4px}
+h2{font-size:14.5px;margin:18px 0 6px;letter-spacing:-.005em}
+.card h2{padding-left:10px;border-left:3px solid var(--ac)}
+.card>h2:first-child{border-left-width:4px}
+.s{color:var(--mu)}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;margin:8px 0 4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 11px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:600;font-size:11.5px;letter-spacing:.03em;background:var(--sf2);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td,tr:hover td{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+tr.tot td{background:var(--sf2);border-top:1px solid var(--bd)}
+td b{font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;border:1px solid var(--bd);background:var(--sf2)}
+.tag.D2C{color:var(--d2c)}.tag.D2C i{background:var(--d2c)}.tag.B2B{color:var(--b2b)}.tag.B2B i{background:var(--b2b)}
+.pos{color:var(--up);font-weight:600}.neg{color:var(--dn);font-weight:600}
+.warn{background:color-mix(in srgb,var(--est) 10%,transparent);border:1px solid color-mix(in srgb,var(--est) 45%,transparent);color:var(--tx);padding:11px 14px 11px 38px;border-radius:10px;margin:10px 0;font-size:13px;position:relative}
+.warn:before{content:"!";position:absolute;left:12px;top:10px;width:18px;height:18px;border-radius:99px;background:var(--est);color:#111;font-weight:800;font-size:12px;display:grid;place-items:center}
+.note{color:var(--mu);font-size:12.5px;margin:10px 2px 0;max-width:none}
+.foot{color:var(--mu);font-size:12px;margin-top:22px;border-top:1px solid var(--bd);padding-top:12px}
+.l{text-align:left!important;white-space:normal!important;min-width:150px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 4px}
+.chip{background:var(--sf2);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:12px;padding:10px 14px}.chip .l{all:unset;display:block;color:var(--mu);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}.chip .v{font-size:19px;font-weight:700}.chip .d{color:var(--mu);font-size:12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}@media(max-width:1000px){.g2{grid-template-columns:1fr}}
+.mot{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:8px 0}.m{background:var(--sf2);border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:12px;padding:12px 14px}.m b{font-size:13.5px}.m p{margin:5px 0 0;color:var(--mu);font-size:13px}
+.note{background:var(--sf2);border:1px solid var(--bd);border-left:3px solid var(--mu);border-radius:8px;padding:10px 14px;margin:12px 0 0!important;color:var(--mu)}.note b{color:var(--tx)}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.subnav button{background:var(--sf2);color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:13px;font-weight:600}.subnav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.card h2:not(:first-child){margin-top:22px}.card h2+.wrap,.card h2+.s{margin-top:8px}
+.g2 h2:first-child{margin-top:0!important}
+.bd{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11px;font-weight:700;border:1px solid var(--bd);vertical-align:middle;margin-left:6px;white-space:nowrap}
+.bd.ok{color:var(--dn);border-color:color-mix(in srgb,var(--dn) 50%,transparent);background:color-mix(in srgb,var(--dn) 10%,transparent)}
+.bd.est{color:var(--est);border-color:color-mix(in srgb,var(--est) 50%,transparent);background:color-mix(in srgb,var(--est) 10%,transparent)}
+.bd.wait{color:var(--mu);background:var(--sf2)}
+.empty{border:1px dashed var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--sf2)}.empty p{margin:4px 0 0;color:var(--mu)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0}.steps>div{background:var(--sf2);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:12px;padding:12px 14px}.steps p{margin:5px 0 0;color:var(--mu);font-size:13px}
+.cmp{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.cmp .cl{padding:5px 13px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid var(--bd)}.cmp .on{background:var(--ac);border-color:var(--ac);color:#fff}.cmp .off{color:var(--mu);background:var(--sf2);border-style:dashed}
+@media(max-width:700px){.shell{padding:14px 12px}h1{font-size:21px}.tabs button{padding:7px 10px}}
+@media print{.tabs,.tgl{display:none}.card{break-inside:avoid;display:block!important}}
+</style></head><body><div class="shell">
+<div class="top"><div><div class="eyebrow">Melonn · SOMA GROUP S.A.S. · ciclo atual 28/10–28/11 (novembro 2026) · COP e BRL (taxa fixa 0,0016)</div><h1>Faturas Melonn</h1>
+<p class="s">D2C e B2B sempre separados. Na ponta = com IVA − retenção (o que se paga à Melonn). Faturas no ciclo 28→28; a análise de pedidos e provisão usa o mês calendário (dia 1 → dia 1).</p></div><button class="tgl" id="tgl" type="button">Tema claro</button></div>
+<div class="legend"><span><i style="background:var(--d2c)"></i>D2C</span><span><i style="background:var(--b2b)"></i>B2B</span><span><i style="background:var(--up)"></i>Aumento de custo / valor estimado</span><span><i style="background:var(--dn)"></i>Redução de custo</span></div>
+<div class="kpis" id="kp"></div>
+<div class="tabs" id="tb" role="tablist"></div>
+<div id="app"></div><div class="foot" id="ft"></div></div>
+<script>
+const D={"gerado":"16/12/2026","taxa":0.0016,
+"fat":{"out":{"com":693676386,"pagar":681809283},"nov":{"com":759723319,"pagar":746813525}},
+"razoes":[["1 · Mais pedidos D2C","27.381 → 29.266 pedidos (+1.885) nas bodegas que já operavam — volume do mês",45048392],["2 · Pedidos com mais unidades","2,54 → 2,95 un./pedido: caixa maior e frete de mais peso (frete +$5,3M, pick −$1,0M, caixa +$2,5M)",6709824],["3 · Serviços de inbound / marcação ao receber","Ingresso das três bodegas cai de $16,3M para $8,2M (outubro teve a etiquetagem da temporada)",-8176675],["4 · Barranquilla — nova bodega","Primeiro mês de operação (fatura própria): 676 pedidos D2C e 1 B2B",17708232],["5 · Menos pedidos B2B","190 → 68 pedidos (−$9,7M volume; +$9,0M por pedidos maiores: 61 → 152 un./pedido)",-722771],["Outros","Armazenagem, work orders, devoluções e fee mensal (+$6,3M); juros de mora (−$0,8M); arredondamento",5479931]],
+"cp":{"D2C":{"ped":29942,"fre":17647,"pick":3956,"cx":1469,"fix":671,"sem":23744,"iva":1135,"com":24879,"ret":-420,"pt":24460},"B2B":{"ped":69,"fre":95104,"pick":79726,"cx":19357,"fix":632,"sem":195250,"iva":null,"com":214258,"ret":-4956,"pt":209301}},
+"cpOut":{"D2C":{"fre":17484,"pick":3992,"cx":1398,"fix":758,"iva":1143,"com":24775,"ret":-421,"pt":24354},"B2B":{"com":80579,"pt":78771}},
+"motivos":[["Pedidos maiores","O D2C passou de 2,54 para 2,95 unidades por pedido (+16%). Pedido com mais unidades pesa mais e usa caixa maior: frete +$ 163 e caixa +$ 71 por pedido."],["Frete de Medellín mais alto","O frete por pedido em Medellín subiu 8% ($ 16.719 → $ 18.082) porque o pedido ficou mais pesado (2,62 → 3,17 kg). O frete por kg caiu 11%, então não foi aumento de tarifa."],["Compensações que seguraram a alta","Pick and pack −$ 36 por pedido (tarifa 6% a 8% menor por faixa de unidades) e custos fixos −$ 87 por pedido (menos inbound e mais volume)."],["Resultado","O D2C subiu $ 105 por pedido na ponta (+0,4%). Por unidade o custo caiu 13% ($ 9.738 → $ 8.447 com IVA). No B2B a alta é de mix: o pedido médio passou de 61 para 152 unidades."]],
+"prov":{"outnov":{"rot":"Outubro → novembro","n":8375,"rows":[["D2C",8366,193569052,8688047,202257099,-3307487,198949612],["B2B",9,1945131,161754,2106885,-44991,2061893]],"nota":"Dos 8.375 pedidos, 8.330 foram cobrados nas faturas de novembro: a provisão deles era de $ 202.489.291 com IVA e o valor real cobrado foi de $ 205.296.171 (+1,4%). Os outros 45 não foram cobrados em novembro."},
+ "novdez":{"rot":"Novembro → dezembro (estimado)","n":7220,"rows":[["D2C",7207,172268596,7625363,179893959,-2926691,176967268],["B2B",13,3417206,331053,3748259,-86444,3661816]],"nota":"Dos 28.842 pedidos de novembro: 21.566 já foram cobrados nas faturas de novembro, 7.220 passam para dezembro e 56 foram cancelados e não cobrados."}},
+"orig":[["Vieram de outubro","D2C",8431,212569723,-3567190,209002533],["Vieram de outubro","B2B",14,2413959,-48400,2365558],["De novembro","D2C",21511,532369804,-9000617,523369188],["De novembro","B2B",55,12369833,-293588,12076245]],
+"tot":{"D2C":{"ped":29942,"fre":528397394,"pick":118457052,"cx":43992184,"rec":3978,"dir":690850608,"fix":20102862,"sem":710953470,"iva":33986057,"com":744939527,"ret":-12567807,"pt":732371721},"B2B":{"ped":69,"fre":6562206,"pick":5501087,"cx":1335659,"rec":29717,"dir":13428669,"fix":43593,"sem":13472262,"iva":1311530,"com":14783791,"ret":-341988,"pt":14441803},"Geral":{"ped":30011,"fre":534959600,"pick":123958139,"cx":45327843,"rec":33695,"dir":704279277,"fix":20146454,"sem":724425731,"iva":35297587,"com":759723319,"ret":-12909794,"pt":746813524}},
+"cpg":{"fre":17825,"pick":4130,"cx":1510,"fix":671,"sem":24139,"com":25315,"ret":-430,"pt":24885},
+"bod":[["Medellín",9670,240733406,32,7344088,248077494],["Bogotá",17733,434041503,35,6650884,440692388],["Cali",1863,40529944,1,123243,40653187],["Barranquilla",676,17066867,1,323588,17390455]],
+"conf":[["1600FEA9005","Medellín",248077495,248077495],["1500FEA14369","Bogotá",440692386,440692386],["1301FEA3491","Cali",40653188,40653188],["1400FEA2565","Barranquilla",17390456,17017706]],
+"confNota":"O saldo pendente da Melonn é igual ao total a pagar (com IVA, menos retenções), o que confirma o custo na ponta. Barranquilla tem $ 372.750 a menos por 10 pagamentos manuais “Cruce ajustes de inventario” (24 e 27/11). O saldo da conta ($ 745.448.600) é $ 992.175 menor que o saldo vigente: são pagamentos manuais da mesma natureza (10, 13, 17 e 20/11) ainda como crédito na conta. Esses créditos compensam ajustes de inventário e não alteram o custo logístico na ponta; o caixa líquido a pagar é de $ 745.448.600. Vencimento das faturas: 12/12/2026."}
+;
+const f=n=>Math.round(n).toLocaleString('pt-BR'),P=n=>(n<0?'−':'')+'$ '+f(Math.abs(n)),Pd=n=>(n>0?'+':'')+P(n),B=n=>(n<0?'−':'')+'R$ '+(Math.abs(n)*D.taxa).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tg=k=>`<span class="tag ${k}"><i></i>${k}</span>`;
+const tb=(h,rows,foot)=>{const L=h.map(x=>x.startsWith('‹'));const c=(v,k,tag='td')=>`<${tag}${L[k]?' class="l"':''}>${v}</${tag}>`;return `<div class="wrap"><table><tr>${h.map((x,k)=>c(x.replace('‹',''),k,'th')).join('')}</tr>${rows.map(r=>`<tr>${r.map((v,k)=>c(v,k)).join('')}</tr>`).join('')}${foot?`<tr class="tot">${foot.map((v,k)=>c(`<b>${v}</b>`,k)).join('')}</tr>`:''}</table></div>`};
+const chips=(a,b)=>`<div class="chips">${[['Com IVA',a,'var(--ac)'],['Na ponta',b,'var(--d2c)']].map(x=>`<div class="chip" style="--c:${x[2]}"><div class="l">Total que passou · ${x[0]}</div><div class="v">${P(x[1])}</div><div class="d">${B(x[1])}</div></div>`).join('')}</div>`;
+const cl=n=>n>0?'pos':'neg';
+let h='';
+// 1
+const dif=D.fat.nov.com-D.fat.out.com;
+h+=`<div class="card" id="s1"><h2>1. Comparativo com o mês anterior: de onde saem os ${P(dif)} de diferença</h2><div class="cmp"><span class="cl on">Outubro → novembro</span><span class="cl off">Novembro → dezembro · entra com a fatura de dezembro</span></div><p class="s">Faturas com IVA, outubro → novembro. Diferença em BRL: ${B(dif)}.</p>`+
+tb(['‹Razão','‹Detalhe','Valor (COP)','Valor (BRL)'],D.razoes.map(r=>[r[0],r[1],`<span class="${cl(r[2])}">${Pd(r[2])}</span>`,B(r[2])]),['Total da diferença','',Pd(dif),B(dif)])+
+`<div style="height:10px"></div>`+tb(['‹Faturas com IVA','Valor com IVA (COP)','Valor com IVA (BRL)','Total a pagar (COP)'],[['Outubro',P(D.fat.out.com),B(D.fat.out.com),P(D.fat.out.pagar)],['Novembro',P(D.fat.nov.com),B(D.fat.nov.com),P(D.fat.nov.pagar)]],['Diferença',Pd(dif),B(dif),Pd(D.fat.nov.pagar-D.fat.out.pagar)])+
+`<p class="note">Barranquilla entra inteira na razão 4 (primeiro mês, fatura própria). As demais razões comparam só Medellín, Bogotá e Cali nos dois ciclos.</p></div>`;
+// 2
+const c=D.cp,o=D.cpOut;
+h+=`<div class="card" id="s2"><h2>2. Custo médio por pedido — novembro</h2><p class="s">D2C e B2B separados. Inclui custo direto, custos fixos da bodega e IVA nos serviços tributados (frete sem IVA). Quatro bodegas.</p>`+
+tb(['‹Por pedido — novembro','D2C','B2B'],[['Pedidos',f(c.D2C.ped),f(c.B2B.ped)],['Sem IVA',P(c.D2C.sem),P(c.B2B.sem)],['Com IVA (custo real)',P(c.D2C.com)+' · '+B(c.D2C.com),P(c.B2B.com)+' · '+B(c.B2B.com)],['Retenção na fonte',P(c.D2C.ret),P(c.B2B.ret)]],['NA PONTA — pago à Melonn',P(c.D2C.pt)+' · '+B(c.D2C.pt),P(c.B2B.pt)+' · '+B(c.B2B.pt)])+
+`<div class="g2"><div><h2>Comparação com outubro (por pedido)</h2>`+tb(['‹Canal / valor','Outubro','Novembro','Variação'],[['D2C — com IVA',P(o.D2C.com),P(c.D2C.com),`<span class="pos">${Pd(104)}</span>`],['D2C — na ponta',P(o.D2C.pt),P(c.D2C.pt),`<span class="pos">${Pd(105)}</span>`],['B2B — com IVA',P(o.B2B.com),P(c.B2B.com),`<span class="pos">${Pd(133678)}</span>`],['B2B — na ponta',P(o.B2B.pt),P(c.B2B.pt),`<span class="pos">${Pd(130531)}</span>`]])+
+`</div><div><h2>D2C por pedido — o que mudou de outubro para novembro</h2>`+tb(['‹Componente (por pedido D2C)','Outubro','Novembro','Variação'],[['Frete',o.D2C.fre,c.D2C.fre],['Pick and pack',o.D2C.pick,c.D2C.pick],['Caixa / embalagem',o.D2C.cx,c.D2C.cx],['Custos fixos rateados',o.D2C.fix,c.D2C.fix],['IVA',o.D2C.iva,c.D2C.iva],['Custo com IVA',o.D2C.com,c.D2C.com],['Retenção',o.D2C.ret,c.D2C.ret],['Na ponta',o.D2C.pt,c.D2C.pt]].map(r=>[r[0],P(r[1]),P(r[2]),(v=>`<span class="${cl(v)}">${Pd(v)}</span>`)(r[0]==='Na ponta'?105:r[2]-r[1])]))+`</div></div><h2>Motivo: por que o custo por pedido subiu</h2><div class="mot">`+D.motivos.map((m,i)=>`<div class="m" style="--c:${['var(--d2c)','var(--b2b)','var(--dn)','var(--up)'][i]}"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')+`</div>`+
+`<p class="note">O B2B subiu porque os pedidos ficaram maiores (de 61 para 152 unidades por pedido); com só 69 pedidos, a média oscila muito de um mês para o outro.</p></div>`;
+// 3
+const OC=[30011,759723319,-12909794,746813524];
+const PAS=[
+ {n:'Out → Nov',rot:'Outubro → novembro',st:'conferida',tot:[8375,195514183,8849801,204363984,-3352479,201011505],rows:[['D2C',8366,193569052,8688047,202257099,-3307487,198949612],['B2B',9,1945131,161754,2106885,-44991,2061893]],nota:'Dos 8.375 pedidos, 8.330 foram cobrados nas faturas de novembro: a provisão deles era de $ 202.489.291 com IVA e o valor real cobrado foi de $ 205.296.171 (+1,4%). Os outros 45 não foram cobrados em novembro.',extra:'outnov'},
+ {n:'Nov → Dez',rot:'Novembro → dezembro',st:'estimada',tot:[7220,175685802,7956417,183642218,-3013134,180629084],rows:[['D2C',7207,172268596,7625363,179893959,-2926691,176967268],['B2B',13,3417206,331053,3748259,-86444,3661816]],nota:'Dos 28.842 pedidos de novembro: 21.566 já foram cobrados nas faturas de novembro, 7.220 passam para dezembro e 56 foram cancelados e não cobrados. Fonte: faturas Melonn, relatórios de cargos e sell_orders. A provisão não inclui custos fixos; D2C ±3% e B2B de baixa precisão.',extra:'novdez'},
+ {n:'Dez → Jan',rot:'Dezembro → janeiro',st:'aguardando'}
+];
+const BADGE={conferida:'<span class="bd ok">Conferida com a fatura</span>',estimada:'<span class="bd est">Estimada</span>',aguardando:'<span class="bd wait">Aguardando dados</span>'};
+const passTab=p=>{
+ if(p.st==='aguardando')return `<h2>${p.rot} ${BADGE.aguardando}</h2><div class="empty"><b>Ainda não há dados desta passagem.</b><p>Entra quando chegarem (1) a lista de pedidos do dia 01/12 ao dia 01/01, que mostra o que fica sem cobrança, e (2) as faturas de dezembro (ciclo 28/11–28/12), que mostram o que foi cobrado. O bloco aparece sozinho, no mesmo formato dos anteriores, assim que o mês for adicionado.</p></div>`+tb(['‹Canal','Pedidos','Sem IVA','IVA','Com IVA','Retenção','Na ponta'],[['D2C','—','—','—','—','—','—'],['B2B','—','—','—','—','—','—']].map(r=>[tg(r[0]),...r.slice(1)]),['Total','—','—','—','—','—','—']);
+ const tt=p.tot;
+ let h=`<h2>${p.rot} (${f(tt[0])} pedidos) ${BADGE[p.st]}</h2>`+tb(['‹Canal','Pedidos','Sem IVA','IVA','Com IVA','Retenção','Na ponta'],p.rows.map(r=>[tg(r[0]),f(r[1]),P(r[2]),P(r[3]),P(r[4]),P(r[5]),P(r[6])]),['Total',f(tt[0]),P(tt[1]),P(tt[2]),P(tt[3]),P(tt[4]),P(tt[5])])+chips(tt[3],tt[5])+`<p class="note">${p.nota}</p>`;
+ if(p.extra==='outnov')h+=`<h2>O que foi cobrado nas faturas de novembro (${f(OC[0])} pedidos)</h2>`+
+  tb(['‹Origem do pedido','‹Canal','Pedidos','Com IVA','Retenção','Na ponta','Na ponta (BRL)'],D.orig.map(r=>[r[0],tg(r[1]),f(r[2]),P(r[3]),P(r[4]),P(r[5]),B(r[5])]),['Total','',f(OC[0]),P(OC[1]),P(OC[2]),P(OC[3]),B(OC[3])])+
+  `<p class="note">Por canal, somando as duas origens: D2C $ 744.939.527 com IVA e $ 732.371.721 na ponta; B2B $ 14.783.791 com IVA e $ 14.441.803 na ponta. Os pedidos que vieram de outubro somam mais que os $ 205.296.171 da conferência da provisão porque aqui entram os custos fixos das bodegas rateados por pedido. “Vieram de outubro” inclui 57 pedidos de setembro e agosto.</p>`+
+  `<h2>O que eu tenho de outubro no mês passado (novembro)</h2>`+tb(['‹Pedidos de outubro cobrados em novembro','Pedidos','Com IVA','Na ponta','Na ponta (BRL)'],[['D2C','8.431',P(212569723),P(209002533),B(209002533)],['B2B','14',P(2413959),P(2365558),B(2365558)]],['Total','8.445',P(214983682),P(211368091),B(211368091)])+
+  `<p class="note">Os 8.445 cobrados em novembro incluem 57 pedidos de setembro e agosto, e superam os 8.375 da provisão em 70 pedidos; o relatório não detalha essa diferença, então ela fica para a lista 1→1.</p>`;
+ if(p.extra==='novdez')h+=`<h2>Tem alguma coisa de outubro em dezembro?</h2>`+tb(['‹Grupo','Pedidos','Com IVA','Na ponta','Na ponta (BRL)','‹Situação'],[['Pedidos de outubro ainda não cobrados','45','≈ '+P(1098000),'≈ '+P(1080000),'≈ '+B(1080000),'<span class="pos">Em aberto — valor estimado</span>']],['Dezembro pode receber (nov + os 45 de out, se não cancelados)','≈ 7.265','≈ '+P(183642218+1098000),'≈ '+P(180629084+1080000),'≈ '+B(180629084+1080000),'Estimado'])+
+  `<p class="note">Possivelmente os 45 pedidos da provisão de outubro que não foram cobrados em novembro: se não foram cancelados, entram na fatura de dezembro. O custo deles (≈ $ 1,08M na ponta) é só uma ordem de grandeza: usei a média da provisão de outubro (≈ $ 24.000 por pedido) e não sei quantos são D2C ou B2B. O valor exato depende da lista de pedidos 1→1. Se algum desses 45 for B2B, o custo sobe bastante.</p>`;
+ return h};
+const SAF=`<h2>Sequência: o que passa de um mês para o outro e quanto custa</h2><p class="s">Cada passagem é um grupo de pedidos que ficou sem cobrança quando a fatura fechou e foi cobrado na fatura seguinte. Valores com os custos de cada pedido (sem custos fixos na provisão).</p>`+
+tb(['‹De → para','Pedidos','Com IVA','Na ponta','Na ponta (BRL)','‹Situação'],[
+['<b>Outubro → novembro</b>','8.375',P(204363984),P(201011505),B(201011505),BADGE.conferida],
+['↳ já cobrados nas faturas de novembro','8.330',P(205296171),'—','—','Real cobrado, +1,4% sobre a provisão ($ 202.489.291)'],
+['↳ ainda não cobrados em novembro','45','≈ '+P(1098000),'≈ '+P(1080000),'≈ '+B(1080000),'<span class="pos">Em aberto — valor estimado</span>'],
+['<b>Novembro → dezembro</b>','7.220',P(183642218),P(180629084),B(180629084),BADGE.estimada+' D2C ±3%, B2B baixa precisão'],
+['↳ cancelados e não cobrados','56','—','—','—','Fora da provisão'],
+['<b>Dezembro → janeiro</b>','—','—','—','—',BADGE.aguardando]
+],['Dezembro pode receber (nov + os 45 de out, se não cancelados)','≈ 7.265','≈ '+P(183642218+1098000),'≈ '+P(180629084+1080000),'≈ '+B(180629084+1080000),'Estimado'])+
+`<h2>Safras: de que mês vem cada pedido cobrado</h2><p class="s">Linhas = mês em que o pedido foi criado. Colunas = fatura que o cobra. Mostra, por exemplo, se sobra pedido de outubro em dezembro.</p>`+
+tb(['‹Pedido criado em','Fatura de novembro','Fatura de dezembro','Fatura de janeiro'],[
+['Outubro (e antes)','8.445 · '+P(211368091),'<span class="pos">≈ 45 · ≈ '+P(1080000)+'</span>','—'],
+['Novembro','21.566 · '+P(535445433),'7.220 · '+P(180629084)+' <span class="bd est">est.</span>','—'],
+['Dezembro','—','<span class="bd wait">aguardando</span>','<span class="bd wait">aguardando</span>']],
+['Total na ponta','30.011 · '+P(746813524)+' (real)','≈ 7.265 · ≈ '+P(181709084)+' (a caminho, estimado)','—'])+
+`<p class="note">Fatura de novembro: valores reais com custos fixos rateados. Fatura de dezembro: só o que já está a caminho (provisão, sem custos fixos); o total real chega com a fatura. A linha de outubro inclui 57 pedidos de setembro e agosto.</p>`+
+`<h2>Como entra um mês novo</h2><div class="steps"><div><b>1 · Dia 1</b><p>Puxar os pedidos do dia 1 ao dia 1 do mês seguinte e calcular o que está sem cobrança. Isso vira a nova passagem (estimada).</p></div><div><b>2 · Dia 28</b><p>Chegam as faturas do ciclo 28→28. A passagem do mês anterior é conferida e o que foi cobrado entra por origem.</p></div><div><b>3 · No painel</b><p>A nova passagem ganha sua aba e uma nova linha na sequência e nas safras, sem mudar o layout.</p></div></div>`;
+h+=`<div class="card" id="s3"><h2>3. Pedidos que passam de um mês para o outro (provisão)</h2><p class="s">Todo mês há pedidos que ainda não foram cobrados quando a fatura fecha e passam para a fatura seguinte. Valor na ponta = com IVA − retenção.</p>
+<div class="warn">Regra definida: a lista de pedidos desta análise deve ser puxada do dia 1 de um mês até o dia 1 do mês seguinte (calendário), e não de 28 a 28. Os valores de Out → Nov e Nov → Dez foram calculados com a base anterior e serão refeitos com a lista 1→1 quando ela chegar; até lá são estimativas.</div>
+<div class="sub" data-n="Sequência">${SAF}</div>`+PAS.map(p=>`<div class="sub" data-n="${p.n}${p.st==='aguardando'?' ·  aguardando':''}">${passTab(p)}</div>`).join('')+`</div>`;
+// 4
+const t=D.tot,g=D.cpg;
+h+=`<div class="card" id="s4"><h2>4. Custo de D2C e custo de B2B — novembro</h2><p class="s">Somente os pedidos faturados nas quatro faturas de novembro. Os pedidos da provisão não entram aqui.</p><div class="g2"><div><h2>Custo total</h2>`+
+tb(['‹Custo total','D2C','B2B','Total'],[['Pedidos','ped'],['Frete (transporte + externo)','fre'],['Pick and pack','pick'],['Caixa / embalagem','cx'],['Recogida','rec'],['Custo direto dos pedidos (sem IVA)','dir'],['Custos fixos das bodegas (rateio)','fix'],['Custo SEM IVA','sem'],['IVA','iva'],['Custo COM IVA','com'],['(−) Retenção','ret'],['NA PONTA (pago à Melonn)','pt']].map(([l,k])=>{const fm=k==='ped'?f:P;const r=[l,fm(t.D2C[k]),fm(t.B2B[k]),fm(t.Geral[k])];return ['sem','com','pt'].includes(k)?r.map(x=>`<b>${x}</b>`):r}))+
+`</div><div><h2>Custo por pedido</h2>`+tb(['‹Por pedido','D2C','B2B','Geral'],[['Frete','fre'],['Pick and pack','pick'],['Caixa / embalagem','cx'],['Custos fixos','fix'],['Custo SEM IVA','sem'],['Custo COM IVA','com'],['(−) Retenção','ret'],['NA PONTA','pt']].map(([l,k])=>[l,P(c.D2C[k]),P(c.B2B[k]),P(g[k])]))+
+`</div></div><h2>Na ponta por bodega</h2>`+tb(['‹Bodega','D2C pedidos','D2C na ponta','B2B pedidos','B2B na ponta','Total na ponta'],D.bod.map(b=>[b[0],f(b[1]),P(b[2]),f(b[3]),P(b[4]),P(b[5])]),['Total','29.942',P(732371721),'69',P(14441803),P(746813524)])+
+`<p class="note">O total na ponta ($ 746.813.524) fecha com o total a pagar das quatro faturas ($ 746.813.525); diferença de $ 1 por arredondamento.</p></div>`;
+// 5
+h+=`<div class="card" id="s5"><h2>5. Conferência na plataforma Melonn (Facturas y pagos)</h2>`+tb(['‹Fatura','‹Bodega','Total a pagar (calculado)','Saldo pendente na Melonn'],D.conf.map(r=>[r[0],r[1],P(r[2]),P(r[3])]),['Total','',P(D.conf.reduce((a,r)=>a+r[2],0)),P(D.conf.reduce((a,r)=>a+r[3],0))])+`<p class="note">${D.confNota}</p></div>`;
+document.getElementById('app').innerHTML=h;initUI();
+document.getElementById('ft').textContent='Fonte: faturas Melonn conferidas no Supabase (projeto Painel Melonn) · atualizado em '+D.gerado+'. Retenções: 1% frete, 4% serviços tributados, 7% juros, 3,5% fee.';
+
+function initUI(){
+ const cs=[...document.querySelectorAll('#app>.card')];const names=['Comparativo','Custo médio','Provisão','D2C e B2B','Conferência'];
+ const tb=document.getElementById('tb');tb.innerHTML=cs.map((c,i)=>`<button type="button" role="tab" data-i="${i}"><b>${i+1}</b>${names[i]}</button>`).join('');
+ const show=i=>{cs.forEach((c,j)=>c.style.display=j===i?'':'none');tb.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));try{history.replaceState(null,'','#s'+(i+1))}catch(e){}};
+ tb.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+ const m=(location.hash.match(/#s([1-5])/)||[])[1];show(m?m-1:0);
+ document.querySelectorAll('.card').forEach(card=>{const ss=[...card.querySelectorAll(':scope>.sub')];if(!ss.length)return;const nv=document.createElement('div');nv.className='subnav';nv.innerHTML=ss.map((s,i)=>`<button type="button" data-i="${i}">${s.dataset.n}</button>`).join('');const sh=i=>{ss.forEach((s,j)=>s.style.display=j===i?'':'none');nv.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))};nv.onclick=e=>{const b=e.target.closest('button');if(b)sh(+b.dataset.i)};ss[0].before(nv);sh(0)});
+ const dif=D.fat.nov.com-D.fat.out.com;
+ document.getElementById('kp').innerHTML=[
+  ['Total a pagar · novembro',P(D.fat.nov.pagar),'4 faturas · '+B(D.fat.nov.pagar),'var(--ac)'],
+  ['Diferença com IVA · Out → Nov',Pd(dif),B(dif),'var(--up)'],
+  ['D2C · na ponta por pedido',P(D.cp.D2C.pt),B(D.cp.D2C.pt)+' · +$ 105 vs out','var(--d2c)'],
+  ['B2B · na ponta por pedido',P(D.cp.B2B.pt),B(D.cp.B2B.pt)+' · '+D.cp.B2B.ped+' pedidos','var(--b2b)'],
+  ['Passa para dezembro · na ponta',P(180629084),'7.220 pedidos · estimado','var(--est)']
+ ].map(k=>`<div class="kpi" style="--c:${k[3]}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+ const r=document.documentElement,bt=document.getElementById('tgl');
+ try{const sv=localStorage.getItem('faturas-theme');if(sv)r.dataset.theme=sv}catch(e){}
+ const lbl=()=>bt.textContent=r.dataset.theme==='dark'?'Tema claro':'Tema escuro';lbl();
+ bt.onclick=()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';lbl();try{localStorage.setItem('faturas-theme',r.dataset.theme)}catch(e){}};
+}
+</script></body></html>
